@@ -1,349 +1,217 @@
-# AI-First CRM HCP Module
+# 🌟 AI-First CRM: HCP Interaction Module
 
-AI-powered Healthcare Professional (HCP) Customer Relationship Management (CRM) system built using React, Redux, FastAPI, PostgreSQL, Groq LLM, and LangGraph-inspired AI workflow.
+[![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-blue?logo=react&logoColor=white)](https://react.dev/)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-green?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-blue?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Groq](https://img.shields.io/badge/AI_Inference-Groq_Cloud-orange?logo=groq&logoColor=white)](https://groq.com/)
+[![Llama-3.3](https://img.shields.io/badge/LLM-Llama%203.3%2070B-red)](https://meta.ai/)
 
-This application enables pharmaceutical and life science field representatives to log HCP interactions through a conversational AI assistant instead of manually filling forms.
-
----
-
-## Features
-
-### AI-Powered Interaction Logging
-Users can describe interactions in natural language.
-
-Example:
-
-```text
-Today I met Dr Smith.
-
-Discussed Product X efficacy.
-
-Shared brochure and sample kit.
-
-Doctor sentiment was positive.
-```
-
-The AI automatically extracts and fills:
-
-- HCP Name
-- Interaction Type
-- Date
-- Time
-- Attendees
-- Topics Discussed
-- Materials Shared
-- Samples Distributed
-- Sentiment
-- Outcomes
-- Follow-Up Actions
+An AI-first Healthcare Professional (HCP) Customer Relationship Management (CRM) module. Designed for pharmaceutical and life science field representatives, this application replaces traditional, complex data-entry forms with a conversational AI assistant. Representatives can log meetings, update interactions, and request insights using natural language or voice input.
 
 ---
 
-## Implemented AI Tools
-
-### Tool 1 – Log Interaction
-
-Logs interaction details from conversational input.
-
-Example:
-
-```text
-Today I met Dr Smith and discussed Product X.
-```
-
-Automatically fills the CRM form.
-
----
-
-### Tool 2 – Edit Interaction
-
-Updates only modified fields while preserving existing information.
-
-Example:
-
-```text
-Change sentiment to Negative.
-```
-
-Updates only sentiment.
+## 📖 Table of Contents
+1. [Key Features](#-key-features)
+2. [AI Assistant Capabilities (5 Core Tools)](#-ai-assistant-capabilities-5-core-tools)
+3. [Architecture Overview](#%EF%B8%8F-architecture-overview)
+4. [Tech Stack](#-tech-stack)
+5. [Project Structure](#-project-structure)
+6. [Getting Started](#-getting-started)
+   - [Prerequisites](#prerequisites)
+   - [Backend Setup](#backend-setup)
+   - [Frontend Setup](#frontend-setup)
+7. [Sample Test Cases](#-sample-test-cases)
+8. [Author](#-author)
 
 ---
 
-### Tool 3 – Generate Follow-Ups
+## 🚀 Key Features
 
-Generates recommended follow-up actions.
+* **Conversational Logging:** Fill complex CRM forms automatically by describing the interaction in natural English.
+* **Smart Update/Editing:** Tell the assistant what to change, and it will update only specific fields while leaving the rest of the form intact.
+* **Browser-Native Voice Input:** Log interactions hands-free using integrated speech-to-text recognition.
+* **Structured Information Extraction:** Parses names, attendees, sentiment, discussions, outcomes, and materials in real time.
+* **LangGraph-Inspired Design:** Modular architecture built to scale with different agent tools.
 
-Example:
+---
 
-```text
-Generate follow up actions.
-```
+## 🛠️ AI Assistant Capabilities (5 Core Tools)
 
-Output:
+The assistant uses an intent-routing logic to select the correct tool for the job.
 
-```text
-1. Schedule follow-up visit
-2. Share Product Brochure
-3. Send Clinical Study PDF
+### 📝 Tool 1: Log Interaction
+Extracts a complete structured profile from unstructured meeting descriptions.
+* **User Input:** *"Today I met Dr Smith at 3 PM. We discussed Product X and shared a brochure. The sentiment was very positive."*
+* **AI Action:** Extracts `"Dr Smith"`, `"Face to Face Meeting"`, `"Product X"`, `"Positive"`, `"brochure"` and populates the dashboard.
+
+### ✏️ Tool 2: Edit Interaction
+Intelligently updates specific fields of the active interaction based on follow-up user requests.
+* **User Input:** *"Change sentiment to Negative"*
+* **AI Action:** Updates only the `sentiment` field on the active form while keeping other fields (HCP Name, attendees, etc.) unchanged.
+
+### 📋 Tool 3: Generate Follow-Ups
+Recommends relevant follow-up actions to improve post-visit engagement.
+* **User Input:** *"Generate follow up actions"*
+* **AI Action:** Suggests actionable steps like scheduling a follow-up visit, sending study materials, or planning a demonstration.
+
+### 🔍 Tool 4: Summarize Interaction
+Creates a high-level summary of the current interaction history.
+* **User Input:** *"Summarize interaction"*
+* **AI Action:** Generates a concise summary paragraph highlighting key details and outcomes.
+
+### 📚 Tool 5: Recommend Materials
+Suggests contextually relevant clinical papers, brochures, or dosage guides based on the discussion topics.
+* **User Input:** *"Recommend materials"*
+* **AI Action:** Suggests specific resources (e.g., Product Brochure, Clinical Study PDF, Dosage Guide) to share with the HCP.
+
+---
+
+## 🏗️ Architecture Overview
+
+```mermaid
+graph TD
+    User([Field Representative]) -->|Natural Language / Voice| Frontend[React + Redux Toolkit]
+    Frontend -->|POST JSON /api/chat| Backend[FastAPI Server]
+    Backend -->|Router / Intent Detection| AI{Groq LLM Client}
+    AI -->|Extract JSON| Backend
+    Backend -->|Write Record| DB[(PostgreSQL Database)]
+    Backend -->|Response fields + message| Frontend
+    Frontend -->|Update Redux State| UI[HCP Dashboard Form]
 ```
 
 ---
 
-### Tool 4 – Summarize Interaction
-
-Creates concise summaries of interactions.
-
-Example:
-
-```text
-Summarize interaction.
-```
-
----
-
-### Tool 5 – Recommend Materials
-
-Suggests relevant materials to share with HCPs.
-
-Example:
-
-```text
-Recommend materials.
-```
-
-Output:
-
-```text
-Product Brochure
-Clinical Study PDF
-Dosage Guide
-```
-
----
-
-## Voice Input Support
-
-The AI assistant supports speech-to-text logging using browser speech recognition.
-
-Users can:
-
-- Click the microphone icon
-- Speak naturally
-- Automatically populate the message box
-- Submit interaction
-
----
-
-## Tech Stack
+## 💻 Tech Stack
 
 ### Frontend
-
-- React
-- Redux Toolkit
-- Axios
-- Vite
+* **React (Vite):** Highly responsive, single-page application interface.
+* **Redux Toolkit:** Predictable global state management.
+* **Axios:** Asynchronous HTTP communications.
+* **Web Speech API:** Browser-native speech-to-text input.
 
 ### Backend
-
-- FastAPI
-- Python
+* **FastAPI:** High-performance, asynchronous REST API.
+* **SQLAlchemy:** Python SQL Toolkit and Object-Relational Mapper (ORM).
+* **LangGraph (Ready/Inspired):** State graph definition for modular AI tools.
 
 ### Database
+* **PostgreSQL:** Reliable relational database for storing logged interactions.
 
-- PostgreSQL
-- SQLAlchemy
-
-### AI Layer
-
-- Groq API
-- Llama-3.3-70B-Versatile
-- LangGraph-based workflow design
+### AI Engine
+* **Groq SDK:** Powered by the ultra-fast Llama 3.3 70B model for real-time JSON extraction.
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 ai-first-crm/
-
-├── frontend/
+├── frontend/                 # React Frontend
 │   ├── src/
-│   │   ├── components/
-│   │   ├── redux/
-│   │   ├── api/
-│   │   └── App.jsx
-│   │
+│   │   ├── api/             # Chat API Axios configurations
+│   │   ├── components/      # Chatbot, input buttons, and dashboard forms
+│   │   ├── redux/           # Redux Toolkit store and slices
+│   │   ├── App.jsx          # App Entry point
+│   │   └── index.css        # Dashboard and Assistant Styles
 │   └── package.json
 │
-├── backend/
-│   ├── api/
-│   ├── db/
-│   ├── llm/
-│   ├── utils/
-│   ├── main.py
-│   └── requirements.txt
+├── backend/                  # FastAPI Backend
+│   ├── api/                 # Endpoint routers (chat API)
+│   ├── db/                  # PostgreSQL Database models & connection
+│   ├── agent/               # LangGraph files (graph, router, state, tools)
+│   ├── llm/                 # Groq client integration
+│   ├── utils/               # Date parsing & helper utilities
+│   ├── main.py              # FastAPI server startup file
+│   └── requirements.txt     # Python dependencies
 │
-└── README.md
+├── README.md                 # Project Documentation
+└── recording_script.md       # Step-by-step video presentation script
 ```
 
 ---
 
-## Installation
+## ⚙️ Getting Started
 
-### Clone Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/ai-first-crm.git
-```
-
-```bash
-cd ai-first-crm
-```
+### Prerequisites
+* [Node.js](https://nodejs.org/) (v18 or higher)
+* [Python](https://www.python.org/) (v3.10 or higher)
+* [PostgreSQL](https://www.postgresql.org/) (installed and running locally)
 
 ---
 
-## Backend Setup
+### Backend Setup
 
-```bash
-cd backend
-```
+1. **Navigate to backend directory:**
+   ```bash
+   cd backend
+   ```
 
-Create virtual environment:
+2. **Create and activate a virtual environment:**
+   ```bash
+   python -m venv venv
+   # On Windows:
+   venv\Scripts\activate
+   # On macOS/Linux:
+   source venv/bin/activate
+   ```
 
-```bash
-python -m venv venv
-```
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Activate:
+4. **Set up environment variables:**
+   Create a `.env` file in the `backend/` directory:
+   ```env
+   GROQ_API_KEY=your_groq_api_key_here
+   DATABASE_URL=postgresql://postgres:username_or_password@localhost/hcp_crm
+   ```
 
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Create:
-
-```text
-.env
-```
-
-Add:
-
-```env
-GROQ_API_KEY=YOUR_GROQ_API_KEY
-```
-
-Run backend:
-
-```bash
-uvicorn main:app --reload
-```
-
-Backend:
-
-```text
-http://127.0.0.1:8000
-```
-
-Swagger:
-
-```text
-http://127.0.0.1:8000/docs
-```
+5. **Start the FastAPI server:**
+   ```bash
+   uvicorn main:app --reload
+   ```
+   * The backend will run at: `http://127.0.0.1:8000`
+   * View the API interactive Swagger documentation at: `http://127.0.0.1:8000/docs`
 
 ---
 
-## Frontend Setup
+### Frontend Setup
 
-```bash
-cd frontend
-```
+1. **Navigate to frontend directory:**
+   ```bash
+   cd frontend
+   ```
 
-Install dependencies:
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm install
-```
-
-Run:
-
-```bash
-npm run dev
-```
-
-Frontend:
-
-```text
-http://localhost:5173
-```
+3. **Start the Vite development server:**
+   ```bash
+   npm run dev
+   ```
+   * The frontend application will run at: `http://localhost:5173`
 
 ---
 
-## Sample Test Cases
+## 🧪 Sample Test Cases
 
-### Log Interaction
+Copy and paste these commands into the AI Assistant chatbot to test the workflow:
 
-```text
-Today I met Dr Smith.
-
-Discussed Product X efficacy.
-
-Shared brochure and sample kit.
-
-Doctor sentiment was Positive.
-```
+| Tool | Sample Input | Expected Behavior |
+| :--- | :--- | :--- |
+| **Log Interaction** | `Today I met Dr Smith. Discussed Product X. Shared brochure. Doctor sentiment was Positive.` | Dashboard form populates with name, discussion topic, and positive sentiment. |
+| **Edit Interaction** | `Change sentiment to Negative.` | The sentiment field on the dashboard updates to "Negative" while other fields remain unchanged. |
+| **Generate Follow-Ups** | `Generate follow up actions` | The assistant outputs suggestions and displays them in the follow-up section. |
+| **Summarize Interaction**| `Summarize interaction` | The assistant outputs a summary message and updates the outcomes box. |
+| **Recommend Materials** | `Recommend materials` | Suggests specific documentation relevant to the topic discussed. |
 
 ---
 
-### Edit Interaction
+## ✍️ Author
 
-```text
-Change sentiment to Negative.
-```
-
----
-
-### Generate Follow-Ups
-
-```text
-Generate follow up actions.
-```
-
----
-
-### Summarize Interaction
-
-```text
-Summarize interaction.
-```
-
----
-
-### Recommend Materials
-
-```text
-Recommend materials.
-```
-
----
-
-## Assignment Objective
-
-Build an AI-first CRM HCP module where users interact through a conversational assistant instead of manually filling forms.
-
-The assistant extracts structured CRM data and automatically updates the interaction form.
-
----
-
-## Author
-
-Mahesh Gayakwad
-
-BCA Graduate – 2026
-
-AI-First CRM HCP Module Assignment
+* **Mahesh Gayakwad**
+* BCA Graduate – 2026
+* AI-First CRM HCP Module Assignment Submission

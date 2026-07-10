@@ -33,3 +33,6 @@ frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local recording scripts / guides
+recording_script.md
